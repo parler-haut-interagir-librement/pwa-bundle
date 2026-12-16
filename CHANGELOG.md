@@ -6,6 +6,25 @@ All notable changes to `phil/pwa-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.4-alpha - 2026-12-16
+
+### Security
+
+- The service worker no longer keeps a precached answer meant for one person. Installing used `cache.addAll()`, which
+  keeps any success, so a precached path answering with `Cache-Control: private` or `no-store` — a page that reads the
+  session, from a `PrecacheProvider` — stayed in the cache for whoever used the device next. Installing now fetches
+  the list past the HTTP cache and keeps each answer under the rule of every other request: a success of the site
+  itself whose `Cache-Control` has neither `no-store` nor `private`. A failed answer still fails the installation. The
+  code of the worker has a new address, so its version changes: once active, the new worker deletes the caches of the
+  previous versions, with the private answers they precached.
+- Requires `symfony/http-foundation`, `symfony/http-kernel` and `symfony/routing` 8.2.2: the security releases of
+  Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no longer accepted. The advisories fixed:
+  `symfony/http-foundation` `CVE-2026-149603` (high), `CVE-2026-149628` (high), `CVE-2026-151726` (high),
+  `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` and `CVE-2026-150267`;
+  `symfony/http-kernel` `CVE-2026-149617` (high), `CVE-2026-149618`, `CVE-2026-149623`, `CVE-2026-149630`,
+  `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` and `CVE-2026-151743`; `symfony/routing` `CVE-2026-149619`,
+  `CVE-2026-149620` and `CVE-2026-149621`.
+
 ## 0.1.3-alpha - 2026-12-11
 
 ### Security

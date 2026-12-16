@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=7988ae57d30908e38cc50db14bf1df3b724485901ac6345ba847264c05293a2a -->
+<!-- phil-dev source-sha256=9a0eae71048c2641748cdaa42f9248fb4588ae88cf98d249ec52ea441c5af495 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,26 @@
 Tous les changements notables de `phil/pwa-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.4-alpha - 2026-12-16
+
+### Sécurité
+
+- Le service worker ne conserve plus une réponse préchargée destinée à une seule personne. L'installation passait par
+  `cache.addAll()`, qui garde tout succès, si bien qu'un chemin préchargé répondant `Cache-Control: private` ou
+  `no-store` — une page qui lit la session, venue d'un `PrecacheProvider` — restait en cache pour la personne suivante
+  sur l'appareil. L'installation récupère maintenant la liste en contournant le cache HTTP et conserve chaque réponse
+  selon la règle de toute autre requête : un succès du site lui-même dont le `Cache-Control` n'a ni `no-store` ni
+  `private`. Une réponse en échec fait toujours échouer l'installation. Le code du worker change d'adresse, donc sa
+  version change : une fois actif, le nouveau worker supprime les caches des versions précédentes, avec les réponses
+  privées qu'elles avaient préchargées.
+- Exige `symfony/http-foundation`, `symfony/http-kernel` et `symfony/routing` en 8.2.2 : les versions de sécurité de
+  Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés :
+  `symfony/http-foundation` `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé),
+  `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267` ;
+  `symfony/http-kernel` `CVE-2026-149617` (élevé), `CVE-2026-149618`, `CVE-2026-149623`, `CVE-2026-149630`,
+  `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et `CVE-2026-151743` ; `symfony/routing` `CVE-2026-149619`,
+  `CVE-2026-149620` et `CVE-2026-149621`.
 
 ## 0.1.3-alpha - 2026-12-11
 
