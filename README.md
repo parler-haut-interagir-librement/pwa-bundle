@@ -1,5 +1,7 @@
 # phil/pwa-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/pwa-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/pwa-bundle)
+
 **An installable site that reads offline: a manifest generated from the configuration, a short service worker of its
 own served through AssetMapper, an offline page, and Stimulus controllers to install, update, go full screen and
 present on a second screen — no Workbox, no build step.**
@@ -83,7 +85,7 @@ phil_pwa:
 
 ## Requirements
 
-PHP 8.5 or later with `ext-mbstring` and `ext-uri`, Symfony 8.2 or later and Twig 3.21; AssetMapper and the Stimulus
+PHP 8.5 or later with `ext-mbstring` and `ext-uri`, Symfony 8.2.2 or later and Twig 3.32.1; AssetMapper and the Stimulus
 bundle for the worker and the controllers.
 
 ## Contributing

@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=fcde137be5dff8114e4513f19ef1ac1390b3e4f9b6430584ba64e67397f521d5 -->
+<!-- phil-dev source-sha256=4e21ced6f72488bf336fbc8fc363bdadeabb1ea6448c18bdeeee3dd993b71576 -->
 # phil/pwa-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/pwa-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/pwa-bundle)
 
 **Un site installable et lisible hors ligne : un manifeste produit à partir de la configuration, un court service
 worker maison servi par AssetMapper, une page hors ligne, et des contrôleurs Stimulus pour installer, mettre à jour,
@@ -85,7 +87,7 @@ phil_pwa:
 
 ## Prérequis
 
-PHP 8.5 ou une version plus récente avec `ext-mbstring` et `ext-uri`, Symfony 8.2 ou une version plus récente et Twig
+PHP 8.5 ou une version plus récente avec `ext-mbstring` et `ext-uri`, Symfony 8.2.2 ou une version plus récente et Twig
 3.21 ; AssetMapper et le bundle Stimulus pour le worker et les contrôleurs.
 
 ## Contribuer

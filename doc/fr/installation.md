@@ -1,10 +1,10 @@
-<!-- phil-dev source-sha256=3cd99ce01614b30a258912703ced8e55d2f020d036a1002d5ab252d52acea7d6 -->
+<!-- phil-dev source-sha256=cd4cd6ed529cfb3e2409bea1459d6e9bfec8c0a720bb6439aab1cc0cdaeecc20 -->
 # Installation
 
 ## Prérequis
 
 - PHP 8.5 ou une version plus récente, avec `ext-mbstring` et `ext-uri`.
-- Symfony 8.2 ou une version plus récente : FrameworkBundle, TwigBundle et le composant Routing ; Twig 3.21 ou une
+- Symfony 8.2.2 ou une version plus récente : FrameworkBundle, TwigBundle et le composant Routing ; Twig 3.32.1 ou une
   version plus récente.
 - AssetMapper, qui sert le service worker et les contrôleurs, et versionne les ressources préchargées.
 - Le bundle Stimulus, pour les contrôleurs.
